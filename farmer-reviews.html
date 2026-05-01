@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Farmer AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Premium User Profile Section Removed -->
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul style="list-style: none;">
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-profile.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-user-line"></i></span>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>My Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-orders.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-file-list-3-line"></i></span>
+                            <span>Orders</span>
+                            <span class="sidebar-nav-badge" id="pendingOrders">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-messages.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-message-3-line"></i></span>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-sales.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Sales & Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-reviews.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-star-line"></i></span>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Reviews</h1>
+                <p class="page-subtitle">Feedback from your buyers.</p>
+            </div>
+
+            <div class="stats-grid mb-8">
+                <div class="stat-card">
+                    <div class="stat-card-body flex-col items-center py-8">
+                        <div class="text-5xl font-black text-primary mb-2" id="avgRatingValue">4.8</div>
+                        <div class="text-warning text-xl mb-2 flex gap-1"><i class="ri-star-fill"></i><i
+                                class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                class="ri-star-fill"></i></div>
+                        <div class="text-xs text-tertiary font-medium">Average Seller Rating</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-header bg-transparent border-none pb-0">
+                        <h3 class="text-sm font-bold text-secondary">Rating Breakdown</h3>
+                    </div>
+                    <div class="card-body pt-2">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-[10px] font-bold text-tertiary w-6">5 <i
+                                            class="ri-star-fill"></i></span>
+                                    <div class="flex-1 h-1.5 bg-surface-hover rounded-full overflow-hidden">
+                                        <div class="h-full bg-warning" style="width: 80%"></div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-secondary w-8 text-right">80%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-[10px] font-bold text-tertiary w-6">4 <i
+                                                class="ri-star-fill"></i></span>
+                                        <div class="flex-1 h-1.5 bg-surface-hover rounded-full overflow-hidden">
+                                            <div class="h-full bg-warning" style="width: 15%"></div>
+                                        </div>
+                                        <span class="text-[10px] font-bold text-secondary w-8 text-right">15%</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-[10px] font-bold text-tertiary w-6">3 <i
+                                                    class="ri-star-fill"></i></span>
+                                            <div class="flex-1 h-1.5 bg-surface-hover rounded-full overflow-hidden">
+                                                <div class="h-full bg-warning" style="width: 5%"></div>
+                                            </div>
+                                            <span class="text-[10px] font-bold text-secondary w-8 text-right">5%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-primary rounded-full"></span>
+                            Recent Feedback
+                        </h3>
+
+                        <div class="card overflow-hidden">
+                            <div class="card-body p-0" id="reviewsFeed">
+                                <!-- Example Review 1 -->
+                                <div
+                                    class="p-6 border-b border-divider-color/50 hover:bg-surface-hover/30 transition-colors">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div>
+                                            <h4 class="font-bold text-secondary mb-1">Excellent quality!</h4>
+                                            <div class="text-warning text-xs flex gap-0.5"><i
+                                                    class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                                    class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                                    class="ri-star-fill"></i></div>
+                                        </div>
+                                        <span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">2
+                                            days ago</span>
+                                    </div>
+                                    <p class="text-sm text-secondary leading-relaxed mb-4">The tomatoes were very fresh
+                                        and delivery
+                                        was fast. Will definitely order again from this farmer.</p>
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-secondary-light flex flex-center text-[10px] text-white font-bold">
+                                            CM</div>
+                                        <span class="text-xs font-bold text-tertiary">Carlos Mendoza</span>
+                                    </div>
+                                </div>
+                                <!-- Example Review 2 -->
+                                <div
+                                    class="p-6 border-b border-divider-color/50 hover:bg-surface-hover/30 transition-colors last:border-0">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div>
+                                            <h4 class="font-bold text-secondary mb-1">Good price</h4>
+                                            <div class="text-warning text-xs flex gap-0.5"><i
+                                                    class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                                    class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                                    class="ri-star-line"></i></div>
+                                        </div>
+                                        <span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">1
+                                            week ago</span>
+                                    </div>
+                                    <p class="text-sm text-secondary leading-relaxed mb-4">Affordable vegetables but
+                                        packaging could
+                                        be better to avoid bruising during transport.</p>
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-secondary-light flex flex-center text-[10px] text-white font-bold">
+                                            LT</div>
+                                        <span class="text-xs font-bold text-tertiary">Linda Tan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="farmer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['farmer']);
+            if (window.loadFarmerReviews) window.loadFarmerReviews();
+        });
+        function handleLogout(e) { e.preventDefault(); AgriAidAuth.logout(); }
+    </script>
+</body>
+
+</html>

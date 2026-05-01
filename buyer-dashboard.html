@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard - AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="has-floating-nav app-bg">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="flex flex-between w-full">
+            <a href="buyer-dashboard.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                <span>AgriAid Market</span>
+            </a>
+
+            <div class="flex flex-center gap-6">
+                <button class="menu-toggle" onclick="toggleMobileMenu()"><i class="ri-menu-line"></i></button>
+                <ul class="navbar-menu" id="navbarMenu">
+                    <li><a href="buyer-dashboard.html" class="navbar-link active">Home</a></li>
+                    <li><a href="buyer-browse.html" class="navbar-link">Browse</a></li>
+                    <li><a href="buyer-orders.html" class="navbar-link">Orders</a></li>
+                </ul>
+
+                <div class="flex flex-center gap-4 border-l pl-4">
+                    <button class="relative btn-icon btn-ghost" onclick="toggleCartDrawer(true)">
+                        <span style="font-size: 1.25rem;"><i class="ri-shopping-bag-3-line"></i></span>
+                        <span class="badge badge-error" id="cartBadge"
+                            style="position: absolute; top: -5px; right: -5px;">0</span>
+                    </button>
+
+                    <div class="dropdown" style="position: relative;">
+                        <button class="sidebar-user-avatar" id="userAvatar" onclick="toggleUserMenu()"
+                            style="width: 32px; height: 32px; font-size: 0.9rem; cursor: pointer;">B</button>
+                        <div class="card p-2 animate-scale-in" id="userMenu"
+                            style="position: absolute; right: 0; top: 130%; width: 180px; display: none; z-index: var(--z-dropdown);">
+                            <div class="px-3 py-2 border-b mb-2">
+                                <p class="text-xs text-tertiary mb-0">Logged in as</p>
+                                <p class="text-sm font-bold text-primary truncate" id="menuUserName">Buyer</p>
+                            </div>
+                            <a href="buyer-profile.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-user-line mr-2"></i> Profile</a>
+                            <a href="buyer-messages.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-message-3-line mr-2"></i> Messages</a>
+                            <a href="#" onclick="handleLogout(event)"
+                                class="block p-2 hover:bg-surface-hover rounded text-sm text-error"><i
+                                    class="ri-logout-box-r-line mr-2"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Cart -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer(false)"></div>
+    <div class="side-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 class="font-bold text-xl mb-0">Your Cart</h3>
+            <button class="btn btn-ghost p-2" onclick="toggleCartDrawer(false)"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+            <!-- Cart items populated by JS -->
+        </div>
+        <div class="drawer-footer">
+            <div class="flex flex-between mb-4 font-bold text-lg">
+                <span>Total</span>
+                <span id="drawerTotal">₱0.00</span>
+            </div>
+            <a href="buyer-cart.html" class="btn btn-outline btn-block mb-3">View Full Cart</a>
+            <button class="btn btn-primary btn-block" onclick="window.location.href='buyer-cart.html'">Checkout
+                Now</button>
+        </div>
+    </div>
+
+    <main class="container py-8">
+        <!-- Welcome Hero -->
+        <section class="mb-12 relative overflow-hidden rounded-3xl animate-fade-in" style="min-height: 280px;">
+            <div class="absolute inset-0 bg-primary-gradient opacity-90 z-0"></div>
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute -left-10 -bottom-10 w-60 h-60 bg-white/10 rounded-full blur-2xl"></div>
+
+            <div class="relative z-10 p-10 md:p-14 text-white">
+                <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
+                    <div class="flex-1">
+                        <span
+                            class="badge badge-secondary mb-4 bg-white/20 text-white border-none backdrop-blur-sm px-4">Direct
+                            from Farm <i class="ri-plant-line ml-1"></i></span>
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Welcome back, <span
+                                id="welcomeName" class="text-secondary-light">Buyer</span>!</h1>
+                        <p class="text-lg opacity-90 mb-8 max-w-xl font-medium leading-relaxed">Your local marketplace
+                            is thriving. Discover the freshest seasonal harvests delivered straight from local farmers
+                            to your table.</p>
+                        <div class="flex gap-4">
+                            <a href="buyer-browse.html" class="btn btn-secondary px-8 py-3 shadow-xl hover-scale">Start
+                                Shopping</a>
+                            <a href="buyer-orders.html"
+                                class="btn btn-ghost text-white px-8 py-3 hover:bg-white/10">View My Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Recent Orders -->
+        <div class="animate-slide-up stagger-1 mb-12">
+            <div class="flex flex-between items-end mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold mb-1">Your Recent Orders</h2>
+                    <p class="text-secondary text-sm">Keep track of your active harvests</p>
+                </div>
+                <a href="buyer-orders.html" class="text-primary font-bold text-sm hover:underline">View All Orders →</a>
+            </div>
+            <div id="recentOrdersList" class="grid grid-2 gap-6">
+                <!-- Populated -->
+            </div>
+        </div>
+
+        <!-- Featured/New Listings -->
+        <div class="animate-slide-up stagger-2">
+            <div class="flex flex-between mb-4">
+                <h2 class="text-xl font-bold">New Arrivals</h2>
+                <a href="buyer-browse.html" class="text-primary font-semibold hover:underline">View All</a>
+            </div>
+            <div class="product-grid" id="newArrivalsGrid">
+                <!-- Populated -->
+            </div>
+        </div>
+    </main>
+
+    <script src="utils.js?v=2"></script>
+    <script src="api-client.js?v=2"></script>
+    <script src="auth.js?v=2"></script>
+    <script src="data.js?v=2"></script>
+    <script src="buyer.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['buyer']);
+            if (window.loadBuyerDashboard) window.loadBuyerDashboard();
+        });
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            const isVisible = menu.style.display === 'block';
+            menu.style.display = isVisible ? 'none' : 'block';
+
+            if (!isVisible) {
+                const user = AgriAidAuth.getCurrentUser();
+                if (user) document.getElementById('menuUserName').textContent = user.name;
+            }
+        }
+        function handleLogout(e) {
+            e.preventDefault();
+            AgriAidAuth.logout();
+        }
+    </script>
+</body>
+
+</html>

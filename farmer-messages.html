@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Farmer AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Premium User Profile Section Removed -->
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul style="list-style: none;">
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-profile.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-user-line"></i></span>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>My Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-orders.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-file-list-3-line"></i></span>
+                            <span>Orders</span>
+                            <span class="sidebar-nav-badge" id="pendingOrders">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-messages.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-message-3-line"></i></span>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-sales.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Sales & Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-reviews.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-star-line"></i></span>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Messages</h1>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6" style="height: calc(100vh - 200px);">
+                <div class="col-span-4 card p-0 overflow-hidden flex flex-col">
+                    <div class="p-4 border-b font-bold bg-gray-50">Contacts</div>
+                    <div id="contactList" class="flex-1 overflow-y-auto">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="col-span-8 card p-0 overflow-hidden" id="messageDisplay">
+                    <div class="flex flex-center h-full text-center p-8">
+                        <div>
+                            <div class="text-6xl mb-4 text-tertiary"><i class="ri-chat-3-line"></i></div>
+                            <h3 class="text-xl font-bold">Your Messages</h3>
+                            <p class="text-secondary">Select a buyer from the list to start chatting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="farmer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            AgriAidAuth.requireAuth(['farmer']);
+            if (window.loadFarmerMessages) await window.loadFarmerMessages();
+        });
+        function handleLogout(e) { e.preventDefault(); AgriAidAuth.logout(); }
+    </script>
+</body>
+
+</html>

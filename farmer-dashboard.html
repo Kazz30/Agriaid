@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        /* Farmer Portal Specific Styles if needed */
+    </style>
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Premium User Profile Section Removed -->
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul style="list-style: none;">
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-dashboard.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-profile.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-user-line"></i></span>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>My Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-orders.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-file-list-3-line"></i></span>
+                            <span>Orders</span>
+                            <span class="sidebar-nav-badge" id="pendingOrders">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-messages.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-message-3-line"></i></span>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-sales.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Sales & Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-reviews.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-star-line"></i></span>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header animate-fade-in">
+                <h1 class="page-title">Farmer Dashboard</h1>
+                <div class="flex flex-between">
+                    <p class="page-subtitle">Overview of your farm activity.</p>
+                    <span id="verificationStatusBadge" class="badge">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid animate-slide-up stagger-1">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Active Listings</div>
+                            <div class="stat-card-value" id="activeListingsCount">0</div>
+                        </div>
+                        <div class="stat-card-icon primary">
+                            <span><i class="ri-archive-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Pending Orders</div>
+                            <div class="stat-card-value" id="pendingOrdersCount">0</div>
+                        </div>
+                        <div class="stat-card-icon secondary">
+                            <span><i class="ri-file-list-3-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Monthly Sales</div>
+                            <div class="stat-card-value" id="monthlySales">₱0</div>
+                        </div>
+                        <div class="stat-card-icon accent">
+                            <span><i class="ri-money-dollar-circle-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Overall Rating</div>
+                            <div class="stat-card-value" id="averageRating">0.0</div>
+                        </div>
+                        <div class="stat-card-icon primary">
+                            <span><i class="ri-star-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Activities -->
+            <div class="grid grid-2 mt-8 animate-slide-up stagger-2" style="gap: var(--space-8);">
+                <div>
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-primary rounded-full"></span>
+                        Quick Actions
+                    </h3>
+                    <div class="grid grid-2 gap-4">
+                        <a href="farmer-add-listing.html" class="action-card group">
+                            <div class="action-card-icon"><i class="ri-add-circle-line"></i></div>
+                            <div class="action-card-text">
+                                <div class="font-bold">New Listing</div>
+                                <div class="text-[10px] opacity-70">Sell more products</div>
+                            </div>
+                        </a>
+                        <a href="farmer-orders.html" class="action-card group secondary">
+                            <div class="action-card-icon"><i class="ri-archive-line"></i></div>
+                            <div class="action-card-text">
+                                <div class="font-bold">Manage Orders</div>
+                                <div class="text-[10px] opacity-70">Process requests</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <h3 class="text-lg font-bold mb-6 mt-10 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-secondary rounded-full"></span>
+                        Announcements
+                    </h3>
+                    <div id="announcementFeed" class="card overflow-hidden" style="height: 300px;">
+                        <div class="p-4 h-full overflow-y-auto" id="announcementList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-accent rounded-full"></span>
+                        Pending Orders
+                    </h3>
+                    <div id="recentOrdersFeed" class="card overflow-hidden" style="min-height: 400px;">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="farmer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['farmer']);
+            if (window.loadFarmerDashboard) window.loadFarmerDashboard();
+        });
+
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                AgriAidAuth.logout();
+            }
+        }
+    </script>
+</body>
+
+</html>

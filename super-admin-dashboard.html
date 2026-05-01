@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .sa-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ── */
+        .sa-sidebar {
+            width: 260px;
+            background: #12151c;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sa-logo {
+            padding: 28px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-logo-inner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sa-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .sa-logo-text {
+            line-height: 1.2;
+        }
+
+        .sa-logo-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .sa-logo-sub {
+            font-size: 0.65rem;
+            color: #22c55e;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .sa-nav {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .sa-nav-section {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .sa-nav-item {
+            list-style: none;
+        }
+
+        .sa-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            margin-bottom: 2px;
+            border: 1px solid transparent;
+        }
+
+        .sa-nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        .sa-nav-link.active {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .sa-nav-link .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .sa-sidebar-footer {
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sa-user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+        }
+
+        .sa-user-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .sa-user-role {
+            font-size: 0.7rem;
+            color: #22c55e;
+        }
+
+        .sa-logout-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+
+        .sa-logout-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* ── Main ── */
+        .sa-main {
+            flex: 1;
+            margin-left: 260px;
+        }
+
+        .sa-topbar {
+            background: rgba(15, 17, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sa-topbar-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .sa-topbar-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .sa-topbar-badge {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sa-content {
+            padding: 32px;
+        }
+
+        /* ── Stat Cards ── */
+        .sa-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .sa-stat-card {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .sa-stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .sa-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.06;
+        }
+
+        .sa-stat-card.green::before {
+            background: #22c55e;
+        }
+
+        .sa-stat-card.blue::before {
+            background: #3b82f6;
+        }
+
+        .sa-stat-card.purple::before {
+            background: #a855f7;
+        }
+
+        .sa-stat-card.amber::before {
+            background: #f59e0b;
+        }
+
+        .sa-stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .sa-stat-icon.green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .sa-stat-icon.blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+
+        .sa-stat-icon.purple {
+            background: rgba(168, 85, 247, 0.12);
+            color: #a855f7;
+        }
+
+        .sa-stat-icon.amber {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .sa-stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .sa-stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* ── Cards ── */
+        .sa-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sa-card {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .sa-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sa-card-title {
+            font-weight: 700;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .sa-card-body {
+            padding: 20px 24px;
+        }
+
+        /* ── Table ── */
+        .sa-table-wrap {
+            overflow-x: auto;
+        }
+
+        .sa-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sa-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #475569;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sa-table td {
+            padding: 14px 16px;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .sa-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sa-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* ── Badges ── */
+        .sa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .sa-badge.green {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .sa-badge.amber {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .sa-badge.blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .sa-badge.red {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        /* ── MAO items ── */
+        .sa-mao-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .sa-mao-item:last-child {
+            border-bottom: none;
+        }
+
+        .sa-mao-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sa-mao-name {
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.875rem;
+        }
+
+        .sa-mao-email {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 1200px) {
+            .sa-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sa-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="app-bg">
+    <div class="sa-layout">
+
+        <!-- ── Sidebar ── -->
+        <aside class="sa-sidebar">
+            <div class="sa-logo">
+                <div class="sa-logo-inner">
+                    <div class="sa-logo-icon"><i class="ri-shield-flash-fill"></i></div>
+                    <div class="sa-logo-text">
+                        <div class="sa-logo-title">AgriAid</div>
+                        <div class="sa-logo-sub">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sa-nav">
+                <ul style="padding: 0; margin: 0; list-style: none;">
+                    <li class="sa-nav-section">Overview</li>
+                    <li class="sa-nav-item">
+                        <a href="super-admin-dashboard.html" class="sa-nav-link active">
+                            <span class="icon"><i class="ri-dashboard-3-line"></i></span> Platform Overview
+                        </a>
+                    </li>
+                    <li class="sa-nav-section">Management</li>
+                    <li class="sa-nav-item">
+                        <a href="super-admin-admins.html" class="sa-nav-link">
+                            <span class="icon"><i class="ri-shield-user-line"></i></span> MAO Admins
+                        </a>
+                    </li>
+                    <li class="sa-nav-item">
+                        <a href="super-admin-users.html" class="sa-nav-link">
+                            <span class="icon"><i class="ri-group-line"></i></span> Global Users
+                        </a>
+                    </li>
+                    <li class="sa-nav-section">System</li>
+                    <li class="sa-nav-item">
+                        <a href="super-admin-reports.html" class="sa-nav-link">
+                            <span class="icon"><i class="ri-bug-line"></i></span> System Reports
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sa-sidebar-footer">
+                <div class="sa-user-card">
+                    <div class="sa-user-avatar">M</div>
+                    <div>
+                        <div class="sa-user-name">Main Admin</div>
+                        <div class="sa-user-role">Super Administrator</div>
+                    </div>
+                    <button class="sa-logout-btn" onclick="handleLogout()" title="Logout">
+                        <i class="ri-logout-box-r-line"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── Main ── -->
+        <div class="sa-main">
+            <div class="sa-topbar">
+                <div>
+                    <div class="sa-topbar-title">Platform Overview</div>
+                    <div class="sa-topbar-sub" id="currentDateTime">Loading...</div>
+                </div>
+                <span class="sa-topbar-badge"><i class="ri-circle-fill" style="font-size:0.5rem;"></i> System
+                    Online</span>
+            </div>
+
+            <div class="sa-content">
+                <!-- Stats -->
+                <div class="sa-stats">
+                    <div class="sa-stat-card green">
+                        <div class="sa-stat-icon green"><i class="ri-shield-user-line"></i></div>
+                        <div class="sa-stat-value" id="totalAdmins">0</div>
+                        <div class="sa-stat-label">Active MAO Admins</div>
+                    </div>
+                    <div class="sa-stat-card blue">
+                        <div class="sa-stat-icon blue"><i class="ri-group-line"></i></div>
+                        <div class="sa-stat-value" id="totalGlobalUsers">0</div>
+                        <div class="sa-stat-label">Platform Users</div>
+                    </div>
+                    <div class="sa-stat-card purple">
+                        <div class="sa-stat-icon purple"><i class="ri-money-dollar-circle-line"></i></div>
+                        <div class="sa-stat-value" id="globalGMV">₱0</div>
+                        <div class="sa-stat-label">Gross Transaction Value</div>
+                    </div>
+                    <div class="sa-stat-card amber">
+                        <div class="sa-stat-icon amber"><i class="ri-time-line"></i></div>
+                        <div class="sa-stat-value" id="pendingAdmins">0</div>
+                        <div class="sa-stat-label">Pending Approvals</div>
+                    </div>
+                </div>
+
+                <!-- Middle Grid -->
+                <div class="sa-grid-2">
+                    <div class="sa-card">
+                        <div class="sa-card-header">
+                            <span class="sa-card-title"><i class="ri-shield-user-line"
+                                    style="color:#3b82f6; margin-right:8px;"></i>MAO Admin List</span>
+                            <a href="super-admin-admins.html"
+                                style="font-size:0.78rem; color:#22c55e; text-decoration:none; font-weight:600;">Manage
+                                All →</a>
+                        </div>
+                        <div class="sa-card-body">
+                            <div id="topMAOs">
+                                <p style="color:#475569; text-align:center;">No admins found.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sa-card">
+                        <div class="sa-card-header">
+                            <span class="sa-card-title"><i class="ri-line-chart-line"
+                                    style="color:#a855f7; margin-right:8px;"></i>Recent Orders</span>
+                        </div>
+                        <div class="sa-card-body">
+                            <div class="sa-table-wrap">
+                                <table class="sa-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Value</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="globalTransactions">
+                                        <tr>
+                                            <td colspan="3" style="text-align:center; color:#475569;">No transactions
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Width Order Table -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <span class="sa-card-title"><i class="ri-swap-box-line"
+                                style="color:#22c55e; margin-right:8px;"></i>Global Transaction Stream</span>
+                    </div>
+                    <div class="sa-table-wrap">
+                        <table class="sa-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Buyer</th>
+                                    <th>Farmer</th>
+                                    <th>Value</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="globalTransactionsFull">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; color:#475569; padding:32px;">No global
+                                        data available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js?v=2"></script>
+    <script src="api-client.js?v=2"></script>
+    <script src="auth.js?v=2"></script>
+    <script src="data.js?v=2"></script>
+    <script src="super-admin.js?v=2"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDateTime').textContent =
+            new Date().toLocaleDateString('en-PH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.loadSuperAdminDashboard) window.loadSuperAdminDashboard();
+        });
+    </script>
+</body>
+
+</html>

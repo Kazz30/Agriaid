@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Review - AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="bg-light has-floating-nav app-bg">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="flex flex-between w-full">
+            <a href="buyer-dashboard.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                <span>AgriAid Market</span>
+            </a>
+
+            <div class="flex flex-center gap-6">
+                <button class="menu-toggle" onclick="toggleMobileMenu()"><i class="ri-menu-line"></i></button>
+                <ul class="navbar-menu" id="navbarMenu">
+                    <li><a href="buyer-dashboard.html" class="navbar-link">Home</a></li>
+                    <li><a href="buyer-browse.html" class="navbar-link">Browse</a></li>
+                    <li><a href="buyer-orders.html" class="navbar-link active">Orders</a></li>
+                </ul>
+
+                <div class="flex flex-center gap-4 border-l pl-4">
+                    <button class="relative btn-icon btn-ghost" onclick="toggleCartDrawer(true)">
+                        <span style="font-size: 1.25rem;"><i class="ri-shopping-bag-3-line"></i></span>
+                        <span class="badge badge-error" id="cartBadge"
+                            style="position: absolute; top: -5px; right: -5px;">0</span>
+                    </button>
+
+                    <div class="dropdown" style="position: relative;">
+                        <button class="sidebar-user-avatar" id="userAvatar" onclick="toggleUserMenu()"
+                            style="width: 32px; height: 32px; font-size: 0.9rem; cursor: pointer;">B</button>
+                        <div class="card p-2 animate-scale-in" id="userMenu"
+                            style="position: absolute; right: 0; top: 130%; width: 180px; display: none; z-index: var(--z-dropdown);">
+                            <div class="px-3 py-2 border-b mb-2">
+                                <p class="text-xs text-tertiary mb-0">Logged in as</p>
+                                <p class="text-sm font-bold text-primary truncate" id="menuUserName">Buyer</p>
+                            </div>
+                            <a href="buyer-profile.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-user-line mr-2"></i> Profile</a>
+                            <a href="buyer-messages.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-message-3-line mr-2"></i> Messages</a>
+                            <a href="#" onclick="handleLogout(event)"
+                                class="block p-2 hover:bg-surface-hover rounded text-sm text-error"><i
+                                    class="ri-logout-box-r-line mr-2"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Cart -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer(false)"></div>
+    <div class="side-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 class="font-bold text-xl mb-0">Your Cart</h3>
+            <button class="btn btn-ghost p-2" onclick="toggleCartDrawer(false)"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+            <!-- Cart items populated by JS -->
+        </div>
+        <div class="drawer-footer">
+            <div class="flex flex-between mb-4 font-bold text-lg">
+                <span>Total</span>
+                <span id="drawerTotal">₱0.00</span>
+            </div>
+            <a href="buyer-cart.html" class="btn btn-outline btn-block mb-3">View Full Cart</a>
+            <button class="btn btn-primary btn-block" onclick="window.location.href='buyer-cart.html'">Checkout
+                Now</button>
+        </div>
+    </div>
+    <div class="container py-12">
+        <div class="card max-w-lg mx-auto animate-scale-in">
+            <div class="card-header">
+                <h2 class="text-2xl font-bold">Rate your experience</h2>
+                <p class="text-secondary">Your feedback helps our community grow.</p>
+            </div>
+            <div class="card-body">
+                <div id="productInfo" class="mb-6 p-4 bg-surface-hover rounded-xl flex items-center gap-4">
+                    <!-- Dynamic product info -->
+                </div>
+
+                <form id="reviewForm">
+                    <div class="mb-6">
+                        <label class="form-label">Rating</label>
+                        <div class="flex gap-4 mb-2" id="starRating">
+                            <span class="star-btn cursor-pointer text-3xl text-tertiary" data-value="1"><i
+                                    class="ri-star-fill"></i></span>
+                            <span class="star-btn cursor-pointer text-3xl text-tertiary" data-value="2"><i
+                                    class="ri-star-fill"></i></span>
+                            <span class="star-btn cursor-pointer text-3xl text-tertiary" data-value="3"><i
+                                    class="ri-star-fill"></i></span>
+                            <span class="star-btn cursor-pointer text-3xl text-tertiary" data-value="4"><i
+                                    class="ri-star-fill"></i></span>
+                            <span class="star-btn cursor-pointer text-3xl text-tertiary" data-value="5"><i
+                                    class="ri-star-fill"></i></span>
+                        </div>
+                        <input type="hidden" name="rating" id="ratingInput" required>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" for="reviewComment">Your Review</label>
+                        <textarea id="reviewComment" class="form-input" rows="4"
+                            placeholder="How was the quality of the product and delivery?"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" class="btn btn-outline" onclick="window.history.back()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="buyer.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('orderId');
+
+            if (!orderId) {
+                window.location.href = 'buyer-orders.html';
+                return;
+            }
+
+            const orders = AgriAidUtils.getLocalData('agriaid_orders', []);
+            const order = orders.find(o => o.id === orderId);
+
+            if (!order) {
+                window.location.href = 'buyer-orders.html';
+                return;
+            }
+
+            const info = document.getElementById('productInfo');
+            info.innerHTML = `
+                <div class="font-bold">
+                    <div>Order #${order.id.substring(order.id.length - 6)}</div>
+                    <div class="text-sm text-secondary">${order.items.map(i => i.name).join(', ')}</div>
+                    <div class="text-sm text-primary">Sold by: ${order.farmerName}</div>
+                </div>
+            `;
+
+            // Star rating logic
+            const stars = document.querySelectorAll('.star-btn');
+            const input = document.getElementById('ratingInput');
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = star.dataset.value;
+                    input.value = val;
+                    stars.forEach(s => {
+                        s.classList.toggle('text-warning', s.dataset.value <= val);
+                        s.classList.toggle('text-tertiary', s.dataset.value > val);
+                    });
+                });
+            });
+
+            document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const rating = input.value;
+                const comment = document.getElementById('reviewComment').value;
+
+                if (!rating) {
+                    AgriAidAuth.showAlert('error', 'Rating Required', 'Please select a star rating.');
+                    return;
+                }
+
+                await submitOrderReview(orderId, rating, comment);
+            });
+        });
+    </script>
+</body>
+
+</html>

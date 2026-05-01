@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Buyer AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="has-floating-nav app-bg">
+    <!-- Navigation -->
+    <nav class="navbar text-primary">
+        <div class="flex flex-between w-full">
+            <a href="buyer-dashboard.html" class="navbar-brand">
+                <div class="navbar-brand-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                <span>AgriAid Market</span>
+            </a>
+
+            <div class="flex flex-center gap-6">
+                <button class="menu-toggle" onclick="toggleMobileMenu()"><i class="ri-menu-line"></i></button>
+                <ul class="navbar-menu" id="navbarMenu">
+                    <li><a href="buyer-dashboard.html" class="navbar-link">Home</a></li>
+                    <li><a href="buyer-browse.html" class="navbar-link">Browse</a></li>
+                    <li><a href="buyer-orders.html" class="navbar-link">Orders</a></li>
+                </ul>
+
+                <div class="flex flex-center gap-4 border-l pl-4">
+                    <button class="relative btn-icon btn-ghost" onclick="toggleCartDrawer(true)">
+                        <span style="font-size: 1.25rem;"><i class="ri-shopping-bag-3-line"></i></span>
+                        <span class="badge badge-error" id="cartBadge"
+                            style="position: absolute; top: -5px; right: -5px;">0</span>
+                    </button>
+
+                    <div class="dropdown" style="position: relative;">
+                        <button class="sidebar-user-avatar" id="userAvatar" onclick="toggleUserMenu()"
+                            style="width: 32px; height: 32px; font-size: 0.9rem; cursor: pointer;">B</button>
+                        <div class="card p-2 animate-scale-in" id="userMenu"
+                            style="position: absolute; right: 0; top: 130%; width: 180px; display: none; z-index: var(--z-dropdown);">
+                            <div class="px-3 py-2 border-b mb-2">
+                                <p class="text-xs text-tertiary mb-0">Logged in as</p>
+                                <p class="text-sm font-bold text-primary truncate" id="menuUserName">Buyer</p>
+                            </div>
+                            <a href="buyer-profile.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-user-line mr-2"></i> Profile</a>
+                            <a href="buyer-messages.html" class="block p-2 hover:bg-surface-hover rounded text-sm"><i
+                                    class="ri-message-3-line mr-2"></i> Messages</a>
+                            <a href="#" onclick="handleLogout(event)"
+                                class="block p-2 hover:bg-surface-hover rounded text-sm text-error"><i
+                                    class="ri-logout-box-r-line mr-2"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Cart -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer(false)"></div>
+    <div class="side-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 class="font-bold text-xl mb-0">Your Cart</h3>
+            <button class="btn btn-ghost p-2" onclick="toggleCartDrawer(false)"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+            <!-- Cart items populated by JS -->
+        </div>
+        <div class="drawer-footer">
+            <div class="flex flex-between mb-4 font-bold text-lg">
+                <span>Total</span>
+                <span id="drawerTotal">₱0.00</span>
+            </div>
+            <a href="buyer-cart.html" class="btn btn-outline btn-block mb-3">View Full Cart</a>
+            <button class="btn btn-primary btn-block" onclick="window.location.href='buyer-cart.html'">Checkout
+                Now</button>
+        </div>
+    </div>
+
+    <main class="container py-8 animate-fade-in" style="max-width: 600px;">
+        <h1 class="text-3xl font-bold mb-6">Profile Settings</h1>
+
+        <div class="card">
+            <form id="profileForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="profName" readonly disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="profEmail" readonly disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Change Password</label>
+                    <input type="password" class="form-input" id="profPassword" placeholder="Leave blank to keep current password">
+                    <span class="form-helper">Minimum 6 characters. Leave blank if you don't want to change it.</span>
+                </div>
+                <div class="form-group" id="profConfirmPasswordGroup" style="display: none;">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" id="profConfirmPassword" placeholder="Confirm new password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label form-label-required">Delivery Address</label>
+                    <textarea class="form-textarea" id="profAddress" required></textarea>
+                </div>
+
+                <div class="form-group border-t pt-4 mt-6 mb-0">
+                    <button type="submit" class="btn btn-primary w-full">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="buyer.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            AgriAidAuth.requireAuth(['buyer']);
+
+            const user = await AgriAidAuth.getCurrentUser();
+            if (!user) return;
+
+            const profilePhone = user.phone || user.profile?.phone || '';
+            const profileAddress = user.address || user.profile?.address || '';
+
+            document.getElementById('profName').value = user.name;
+            document.getElementById('profEmail').value = user.email;
+            document.getElementById('profPhone').value = profilePhone;
+            document.getElementById('profAddress').value = profileAddress;
+            document.getElementById('userAvatar').textContent = user.name.charAt(0);
+            updateCartBadge();
+
+            // Setup password field visibility
+            const profPasswordEl = document.getElementById('profPassword');
+            const profConfirmPasswordGroup = document.getElementById('profConfirmPasswordGroup');
+            if (profPasswordEl && profConfirmPasswordGroup) {
+                profPasswordEl.addEventListener('input', function() {
+                    profConfirmPasswordGroup.style.display = this.value.trim() ? 'block' : 'none';
+                });
+            }
+
+            const form = document.getElementById('profileForm');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const phone = document.getElementById('profPhone').value.trim();
+                const address = document.getElementById('profAddress').value.trim();
+                const password = document.getElementById('profPassword').value.trim();
+                const confirmPassword = document.getElementById('profConfirmPassword').value.trim();
+
+                // Validate passwords if provided
+                if (password) {
+                    if (password.length < 6) {
+                        AgriAidAuth.showAlert('error', 'Validation Error', 'Password must be at least 6 characters.');
+                        return;
+                    }
+                    if (password !== confirmPassword) {
+                        AgriAidAuth.showAlert('error', 'Validation Error', 'Passwords do not match.');
+                        return;
+                    }
+                }
+
+                try {
+                    const response = await AgriAidAPI.updateProfile({
+                        name: user.name,
+                        phone,
+                        address
+                    });
+
+                    const updatedUser = response.user || user;
+                    AgriAidAuth.setCurrentUser(updatedUser);
+                    
+                    // Handle password change separately if provided
+                    if (password) {
+                        try {
+                            const token = AgriAidAPI.getToken();
+                            const passwordResponse = await fetch('/api/auth/set-password', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${token}`
+                                },
+                                body: JSON.stringify({ password })
+                            });
+                            
+                            const passwordData = await passwordResponse.json();
+                            
+                            if (!passwordResponse.ok) {
+                                throw new Error(passwordData.error || 'Failed to update password');
+                            }
+                            
+                            // Clear password fields
+                            document.getElementById('profPassword').value = '';
+                            document.getElementById('profConfirmPassword').value = '';
+                            profConfirmPasswordGroup.style.display = 'none';
+                            
+                            AgriAidAuth.showAlert('success', 'Profile Updated', 'Your details and password have been saved.');
+                        } catch (passwordError) {
+                            console.error('Password update error:', passwordError);
+                            AgriAidAuth.showAlert('warning', 'Partial Update', 'Profile updated but password change failed: ' + passwordError.message);
+                        }
+                    } else {
+                        AgriAidAuth.showAlert('success', 'Profile Updated', 'Your details have been saved.');
+                    }
+                } catch (error) {
+                    console.error('Profile update failed:', error);
+                    AgriAidAuth.showAlert('error', 'Update Failed', 'Unable to save profile details. Please try again.');
+                }
+            });
+        });
+
+        function toggleUserMenu() {
+            document.getElementById('userMenu').style.display =
+                document.getElementById('userMenu').style.display === 'none' ? 'block' : 'none';
+        }
+        function handleLogout(e) { e.preventDefault(); AgriAidAuth.logout(); }
+    </script>
+</body>
+
+</html>

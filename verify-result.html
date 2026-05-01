@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriAid — Verification Result</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{display:flex;align-items:center;justify-content:center;height:100vh;background:#f8fafc;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+    .card{background:#fff;padding:32px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.08);max-width:520px;text-align:center}
+    .success{color:#16a34a}
+    .failed{color:#ef4444}
+    a.btn{display:inline-block;margin-top:18px;padding:10px 18px;background:#22c55e;color:#fff;border-radius:8px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="card" id="result">
+    <h2 id="title">Verifying...</h2>
+    <p id="message">Please wait while we verify your account.</p>
+    <div id="actions"></div>
+  </div>
+
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const status = params.get('status');
+      const reason = params.get('reason');
+      const title = document.getElementById('title');
+      const msg = document.getElementById('message');
+      const actions = document.getElementById('actions');
+
+      if (status === 'success') {
+        title.textContent = 'Account Verified';
+        msg.textContent = 'Thank you — your MAO account has been verified. You can now sign in.';
+        title.className = 'success';
+        actions.innerHTML = '<a class="btn" href="/auth.html?mode=login">Go to Sign In</a>';
+      } else {
+        title.textContent = 'Verification Failed';
+        let reasonText = '';
+        if (reason === 'expired') reasonText = 'The verification code has expired.';
+        else if (reason === 'invalid') reasonText = 'The verification code is invalid.';
+        else if (reason === 'missing') reasonText = 'Missing parameters.';
+        else reasonText = 'An error occurred while verifying your account.';
+        msg.textContent = reasonText;
+        title.className = 'failed';
+        actions.innerHTML = '<a class="btn" href="/">Return to Home</a>';
+      }
+    })();
+  </script>
+</body>
+</html>

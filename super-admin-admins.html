@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage MAO Admins - AgriAid Super Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .sa-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sa-sidebar {
+            width: 260px;
+            background: #12151c;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sa-logo {
+            padding: 28px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-logo-inner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sa-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .sa-logo-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .sa-logo-sub {
+            font-size: 0.65rem;
+            color: #22c55e;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .sa-nav {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .sa-nav-section {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .sa-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s;
+            margin-bottom: 2px;
+            border: 1px solid transparent;
+        }
+
+        .sa-nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        .sa-nav-link.active {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .sa-nav-link .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .sa-sidebar-footer {
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sa-user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+        }
+
+        .sa-user-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .sa-user-role {
+            font-size: 0.7rem;
+            color: #22c55e;
+        }
+
+        .sa-logout-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+
+        .sa-logout-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .sa-main {
+            flex: 1;
+            margin-left: 260px;
+        }
+
+        .sa-topbar {
+            background: rgba(15, 17, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sa-topbar-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .sa-topbar-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .sa-content {
+            padding: 32px;
+        }
+
+        .sa-card {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .sa-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sa-card-title {
+            font-weight: 700;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .sa-table-wrap {
+            overflow-x: auto;
+        }
+
+        .sa-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sa-table th {
+            text-align: left;
+            padding: 12px 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #475569;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        .sa-table td {
+            padding: 16px 20px;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .sa-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sa-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .sa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .sa-badge.green {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .sa-badge.amber {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .sa-badge.red {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        /* Avatar in table */
+        .sa-table-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sa-table-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sa-table-name {
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.875rem;
+        }
+
+        .sa-table-email {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Action buttons */
+        .sa-btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.15s;
+        }
+
+        .sa-btn-icon.del {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .sa-btn-icon.del:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .sa-btn-icon.approve {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .sa-btn-icon.approve:hover {
+            background: rgba(34, 197, 94, 0.2);
+        }
+
+        /* Create MAO button */
+        .sa-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+            transition: all 0.2s;
+        }
+
+        .sa-btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        /* ── Modal ── */
+        .sa-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sa-modal-overlay.active {
+            display: flex;
+        }
+
+        .sa-modal {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+            animation: scaleIn 0.2s ease-out;
+        }
+
+        .sa-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .sa-modal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .sa-modal-close-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #94a3b8;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.15s;
+        }
+
+        .sa-modal-close-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .sa-form-group {
+            margin-bottom: 16px;
+        }
+
+        .sa-form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .sa-form-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #f1f5f9;
+            font-size: 0.875rem;
+            box-sizing: border-box;
+            transition: border-color 0.15s;
+            outline: none;
+        }
+
+        .sa-form-input:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .sa-form-input::placeholder {
+            color: #475569;
+        }
+
+        .sa-form-helper {
+            font-size: 0.72rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .sa-modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .sa-btn-ghost {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.15s;
+        }
+
+        .sa-btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+
+<body class="app-bg">
+    <div class="sa-layout">
+        <aside class="sa-sidebar">
+            <div class="sa-logo">
+                <div class="sa-logo-inner">
+                    <div class="sa-logo-icon"><i class="ri-shield-flash-fill"></i></div>
+                    <div>
+                        <div class="sa-logo-title">AgriAid</div>
+                        <div class="sa-logo-sub">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sa-nav">
+                <ul style="padding:0;margin:0;list-style:none;">
+                    <li class="sa-nav-section">Overview</li>
+                    <li><a href="super-admin-dashboard.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-dashboard-3-line"></i></span> Platform Overview</a></li>
+                    <li class="sa-nav-section">Management</li>
+                    <li><a href="super-admin-admins.html" class="sa-nav-link active"><span class="icon"><i
+                                    class="ri-shield-user-line"></i></span> MAO Admins</a></li>
+                    <li><a href="super-admin-users.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-group-line"></i></span> Global Users</a></li>
+                    <li class="sa-nav-section">System</li>
+                    <li><a href="super-admin-reports.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-bug-line"></i></span> System Reports</a></li>
+                </ul>
+            </nav>
+            <div class="sa-sidebar-footer">
+                <div class="sa-user-card">
+                    <div class="sa-user-avatar">M</div>
+                    <div>
+                        <div class="sa-user-name">Main Admin</div>
+                        <div class="sa-user-role">Super Administrator</div>
+                    </div>
+                    <button class="sa-logout-btn" onclick="handleLogout()"><i class="ri-logout-box-r-line"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sa-main">
+            <div class="sa-topbar">
+                <div>
+                    <div class="sa-topbar-title">MAO Admin Management</div>
+                    <div class="sa-topbar-sub">Create and manage Municipal Agricultural Office accounts</div>
+                </div>
+                <button class="sa-btn-primary" onclick="openCreateMAOModal()">
+                    <i class="ri-add-line"></i> Create MAO Account
+                </button>
+            </div>
+
+            <div class="sa-content">
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <span class="sa-card-title"><i class="ri-shield-user-line"
+                                style="color:#3b82f6; margin-right:8px;"></i>All Administrative Accounts</span>
+                        <span id="maoCount" style="font-size:0.78rem; color:#475569;">Loading...</span>
+                    </div>
+                    <div class="sa-table-wrap">
+                        <table class="sa-table">
+                            <thead>
+                                <tr>
+                                    <th>Administrator</th>
+                                    <th>Office / Location</th>
+                                    <th>Joined Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="maoTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding:48px; color:#475569;">Loading
+                                        admins...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create MAO Modal -->
+    <div class="sa-modal-overlay" id="createMAOModal">
+        <div class="sa-modal">
+            <div class="sa-modal-head">
+                <div class="sa-modal-title"><i class="ri-shield-user-line"
+                        style="color:#22c55e; margin-right:8px;"></i>Create MAO Account</div>
+                <button class="sa-modal-close-btn" onclick="closeCreateMAOModal()"><i
+                        class="ri-close-line"></i></button>
+            </div>
+
+            <form id="createMAOForm">
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Full Name *</label>
+                    <input type="text" class="sa-form-input" id="maoName" placeholder="e.g., Maria Santos" required>
+                </div>
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Email Address *</label>
+                    <input type="email" class="sa-form-input" id="maoEmail" placeholder="e.g., maria@mao.gov.ph"
+                        required>
+                </div>
+                <div class="sa-form-group">
+                    <div class="sa-form-helper">MAO accounts will be created and activated immediately.</div>
+                </div>
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Office / Location</label>
+                    <input type="text" class="sa-form-input" id="maoLocation"
+                        placeholder="e.g., Bongabong Municipal Agricultural Office">
+                </div>
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Phone Number</label>
+                    <input type="text" class="sa-form-input" id="maoPhone" placeholder="e.g., 09171234567">
+                </div>
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Initial Password (optional)</label>
+                    <input type="password" class="sa-form-input" id="maoPassword" placeholder="Set a temporary password (optional)">
+                    <div class="sa-form-helper">If you set a password, the MAO admin can sign in with email/password. Otherwise use Google Sign-In.</div>
+                </div>
+                <div class="sa-modal-actions">
+                    <button type="button" class="sa-btn-ghost" onclick="closeCreateMAOModal()">Cancel</button>
+                    <button type="submit" class="sa-btn-primary" style="flex:1; justify-content:center;">
+                        <i class="ri-save-line"></i> Create Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="utils.js?v=2"></script>
+    <script src="api-client.js?v=2"></script>
+    <script src="auth.js?v=2"></script>
+    <script src="data.js?v=2"></script>
+    <script src="super-admin.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.loadMAOManagement) window.loadMAOManagement();
+            document.getElementById('createMAOForm').addEventListener('submit', handleCreateMAO);
+        });
+
+        function openCreateMAOModal() { document.getElementById('createMAOModal').classList.add('active'); }
+        function closeCreateMAOModal() {
+            document.getElementById('createMAOModal').classList.remove('active');
+            document.getElementById('createMAOForm').reset();
+        }
+
+        async function handleCreateMAO(e) {
+            e.preventDefault();
+            const name = document.getElementById('maoName').value.trim();
+            const email = document.getElementById('maoEmail').value.trim().toLowerCase();
+            const location = document.getElementById('maoLocation').value.trim();
+            const phone = document.getElementById('maoPhone').value.trim();
+
+                try {
+                // Create MAO account (no invitation email will be sent)
+                const password = document.getElementById('maoPassword').value || undefined;
+                const inviteData = { name, email, address: location || undefined, phone: phone || undefined };
+                if (password) inviteData.password = password;
+                const response = await AgriAidAPI.inviteMAO(inviteData);
+                AgriAidAuth.showAlert('success', 'Account Created', `MAO account for ${email} created successfully.`);
+                closeCreateMAOModal();
+                if (window.loadMAOManagement) await window.loadMAOManagement();
+            } catch (error) {
+                console.error('Create MAO error:', error);
+                AgriAidAuth.showAlert('error', 'Creation Failed', error.message || 'Unable to create MAO account.');
+            }
+        }
+    </script>
+</body>
+
+</html>

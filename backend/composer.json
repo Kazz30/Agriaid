@@ -1,0 +1,13 @@
+{
+    "name": "agriaid/backend",
+    "description": "AgriAid PHP Backend API",
+    "type": "project",
+    "require": {
+        "firebase/php-jwt": "^6.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "AgriAid\\": "src/"
+        }
+    }
+}

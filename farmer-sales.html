@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Reports - Farmer AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Premium User Profile Section Removed -->
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul style="list-style: none;">
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-profile.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-user-line"></i></span>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>My Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-orders.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-file-list-3-line"></i></span>
+                            <span>Orders</span>
+                            <span class="sidebar-nav-badge" id="pendingOrders">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-messages.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-message-3-line"></i></span>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-sales.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Sales & Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-reviews.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-star-line"></i></span>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Sales & Reports</h1>
+                <p class="page-subtitle">Monitor your income and financial performance.</p>
+            </div>
+
+            <div class="stats-grid mb-8">
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Total Earnings</div>
+                            <div class="stat-card-value text-primary" id="totalEarnings">₱0.00</div>
+                        </div>
+                        <div class="stat-card-icon primary">
+                            <span><i class="ri-money-dollar-circle-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-body">
+                        <div class="stat-card-info">
+                            <div class="stat-card-label">Orders Completed</div>
+                            <div class="stat-card-value text-secondary" id="totalCompleted">0</div>
+                        </div>
+                        <div class="stat-card-icon secondary">
+                            <span><i class="ri-checkbox-circle-line"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-8">
+                <div class="card-header flex flex-between">
+                    <h3 class="card-title">Income Trends</h3>
+                    <div class="text-xs text-tertiary">Last 30 Days</div>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px; width: 100%;">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Transaction History</h3>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Order ID</th>
+                                <th>Buyer</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="farmer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['farmer']);
+            if (window.loadFarmerSales) window.loadFarmerSales();
+        });
+        function handleLogout(e) { e.preventDefault(); AgriAidAuth.logout(); }
+    </script>
+</body>
+
+</html>

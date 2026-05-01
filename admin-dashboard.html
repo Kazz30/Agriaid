@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Profile Section Removed -->
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="admin-dashboard.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-verification.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-shield-user-line"></i></span>
+                            <span>Verification</span>
+                            <span class="sidebar-nav-badge" id="pendingVerifications">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-transactions.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-reports.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-bar-chart-2-line"></i></span>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-announcements.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-megaphone-line"></i></span>
+                            <span>Announcements</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-complaints.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-error-warning-line"></i></span>
+                            <span>Complaints</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header animate-fade-in">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">Welcome back! Here's an overview of the agricultural marketplace.</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid animate-slide-up stagger-1">
+                <div class="stat-card">
+                    <div class="stat-card-icon primary">
+                        <span><i class="ri-group-line"></i></span>
+                    </div>
+                    <div class="stat-card-value" id="totalUsers">0</div>
+                    <div class="stat-card-label">Total Users</div>
+                    <div class="stat-card-trend up">
+                        <span><i class="ri-arrow-up-line"></i></span> <span id="newUsersWeek">0</span> this week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon secondary">
+                        <span><i class="ri-archive-line"></i></span>
+                    </div>
+                    <div class="stat-card-value" id="activeListings">0</div>
+                    <div class="stat-card-label">Active Listings</div>
+                    <div class="stat-card-trend up">
+                        <span><i class="ri-arrow-up-line"></i></span> <span id="newListingsWeek">0</span> this week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon accent">
+                        <span><i class="ri-money-dollar-circle-line"></i></span>
+                    </div>
+                    <div class="stat-card-value" id="totalTransactions">0</div>
+                    <div class="stat-card-label">Total Transactions</div>
+                    <div class="stat-card-trend up">
+                        <span><i class="ri-arrow-up-line"></i></span> <span id="transactionsMonth">0</span> this month
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-icon primary">
+                        <span><i class="ri-time-line"></i></span>
+                    </div>
+                    <div class="stat-card-value" id="pendingCount">0</div>
+                    <div class="stat-card-label">Pending Verifications</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="grid grid-2 animate-slide-up stagger-2" style="margin-top: var(--space-8);">
+                <!-- Recent Verifications -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Verification Requests</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentVerifications">
+                            <p class="text-secondary">No pending verifications</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="admin-verification.html" class="text-primary font-semibold hover:underline">View all
+                            <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- Recent Listings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Listings</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentListings">
+                            <p class="text-secondary">No recent listings</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="admin-listings.html" class="text-primary font-semibold hover:underline">View all <i
+                                class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card" style="margin-top: var(--space-6);">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Transactions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Buyer</th>
+                                    <th>Farmer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="6" class="text-center text-secondary">No recent transactions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" style="display: none;"><i class="ri-menu-line"></i></button>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.loadAdminDashboard) window.loadAdminDashboard();
+        });
+    </script>
+</body>
+
+</html>

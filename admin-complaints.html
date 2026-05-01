@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints - Admin AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Profile Section Removed -->
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="admin-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-verification.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-shield-user-line"></i></span>
+                            <span>Verification</span>
+                            <span class="sidebar-nav-badge" id="pendingVerifications">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-transactions.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-reports.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-bar-chart-2-line"></i></span>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-announcements.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-megaphone-line"></i></span>
+                            <span>Announcements</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-complaints.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-error-warning-line"></i></span>
+                            <span>Complaints</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Complaint Management</h1>
+                <p class="page-subtitle">Handle disputes and resolve system issues.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body" id="complaintsContainer">
+                    <p class="text-center text-secondary p-6">Loading complaints...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['admin']);
+            if (window.loadComplaintsPage) window.loadComplaintsPage();
+        });
+
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                AgriAidAuth.logout();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Verification - Admin AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar (Same as dashboard) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Profile Section Removed -->
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="admin-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-verification.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-shield-user-line"></i></span>
+                            <span>Verification</span>
+                            <span class="sidebar-nav-badge" id="pendingVerifications">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-transactions.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-reports.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-bar-chart-2-line"></i></span>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-announcements.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-megaphone-line"></i></span>
+                            <span>Announcements</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-complaints.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-error-warning-line"></i></span>
+                            <span>Complaints</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">User Verification</h1>
+                <p class="page-subtitle">Review and approve farmer and buyer accounts.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-6">
+                <div class="card-body">
+                    <div class="flex flex-wrap gap-4 flex-between">
+                        <div class="flex gap-4">
+                            <button class="btn btn-sm btn-primary" onclick="filterVerifications('all')"
+                                id="filter-all">All</button>
+                            <button class="btn btn-sm btn-ghost" onclick="filterVerifications('farmer')"
+                                id="filter-farmer">Farmers</button>
+                            <button class="btn btn-sm btn-ghost" onclick="filterVerifications('buyer')"
+                                id="filter-buyer">Buyers</button>
+                        </div>
+                        <div class="form-group m-0" style="min-width: 250px;">
+                            <input type="text" class="form-input" placeholder="Search by name or email..."
+                                onkeyup="searchVerifications(this.value)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification List -->
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Info</th>
+                                    <th>Registered</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verificationTableBody">
+                                <!-- Populated by JS -->
+                                <tr>
+                                    <td colspan="6" class="text-center p-6">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Documents Modal -->
+    <div class="modal-backdrop" id="detailsModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Verification Details</h3>
+                <button class="btn-icon" onclick="closeModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Content populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                <div id="modalActions" class="flex gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        // Page specific initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check auth
+            const currentUser = AgriAidAuth.requireAuth(['admin']);
+            if (currentUser) {
+                window.loadVerificationPage();
+            }
+        });
+
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                AgriAidAuth.logout();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AgriAid - Connecting Farmers, Buyers, and Agricultural Offices for transparent agricultural trade">
+  <title>AgriAid - Agricultural Marketplace Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    /* Landing Page Specific Styles */
+    .hero {
+      min-height: 90vh;
+      background-image: url('Background image/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+      background-size: cover;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: var(--font-weight-extrabold);
+      margin-bottom: var(--space-6);
+      color: white;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .hero-brand {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      font-size: 0.6em;
+      vertical-align: middle;
+      margin-left: 0.8rem;
+      color: rgba(255, 255, 255, 0.98);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: var(--space-8);
+      line-height: 1.8;
+      animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    .hero-buttons .btn {
+      padding: var(--space-4) var(--space-8);
+      font-size: var(--font-size-lg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-outline-white:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    .features {
+      padding: var(--space-20) 0;
+      background: var(--bg-primary);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .section-title {
+      font-size: var(--font-size-3xl);
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-description {
+      font-size: var(--font-size-lg);
+      color: var(--text-secondary);
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: var(--space-8);
+      background: var(--surface);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-lg);
+      transition: all var(--transition-base);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-2xl);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-6);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .feature-icon.farmer {
+      background: linear-gradient(135deg, rgba(45, 122, 62, 0.1), rgba(74, 157, 90, 0.2));
+      color: var(--primary);
+    }
+
+    .feature-icon.buyer {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.2));
+      color: var(--secondary);
+    }
+
+    .feature-icon.admin {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.2));
+      color: var(--accent);
+    }
+
+    .feature-title {
+      font-size: var(--font-size-xl);
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .feature-description {
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .cta {
+      padding: var(--space-20) 0;
+      background: linear-gradient(135deg, #2d7a3e 0%, #4a9d5a 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: var(--font-size-4xl);
+      color: white;
+      margin-bottom: var(--space-4);
+    }
+
+    .cta-description {
+      font-size: var(--font-size-lg);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: var(--space-8);
+    }
+
+    .footer {
+      background: var(--gray-900);
+      color: rgba(255, 255, 255, 0.7);
+      padding: var(--space-12) 0 var(--space-6);
+    }
+
+    .footer-content {
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: white;
+      margin-bottom: var(--space-4);
+    }
+
+    .footer-text {
+      margin-bottom: var(--space-6);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-6);
+    }
+
+    .footer-link {
+      color: rgba(255, 255, 255, 0.7);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    .footer-copyright {
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ── Report FAB ── */
+    .report-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ef4444;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      z-index: 500;
+      transition: all 0.2s ease;
+    }
+
+    .report-fab:hover {
+      background: #ef4444;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+    }
+
+    /* ── Report Modal ── */
+    .report-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .report-modal-overlay.active {
+      display: flex;
+    }
+
+    .report-modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    .report-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .report-modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .report-modal-close {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #6b7280;
+      transition: all 0.15s;
+    }
+
+    .report-modal-close:hover {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .rm-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .rm-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      color: #111827;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .rm-input:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+    }
+
+    .rm-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .rm-type-opt {
+      position: relative;
+    }
+
+    .rm-type-opt input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .rm-type-label {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #6b7280;
+      transition: all 0.15s;
+    }
+
+    .rm-type-opt input:checked+.rm-type-label {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.05);
+      color: #ef4444;
+    }
+
+    .rm-submit {
+      width: 100%;
+      padding: 12px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.15s;
+    }
+
+    .rm-submit:hover {
+      background: #dc2626;
+    }
+
+    .rm-success {
+      text-align: center;
+      padding: 24px;
+      display: none;
+    }
+
+    .rm-success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #16a34a;
+      margin: 0 auto 16px;
+    }
+
+    .rm-group {
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+
+<body class="app-bg">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-brand">
+        <img src="logo.png" alt="AgriAid Logo" style="height:40px;object-fit:contain;">
+      </a>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="ri-menu-line"></i>
+      </button>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="#features" class="navbar-link">Features</a></li>
+        <li><a href="#about" class="navbar-link">About</a></li>
+        <li><a href="auth.html?mode=login" class="navbar-link">Login</a></li>
+        <li><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-brand">AGRIAID</span>
+        <span class="hero-tagline">Fresh produce from local farmers, delivered to you</span>
+      </h1>
+      <p class="hero-subtitle">Buy directly from verified farmers — fresher, fairer prices, and traceability on every
+        order. Support local producers with every purchase.</p>
+      <div class="hero-buttons">
+        <a href="auth.html?mode=register" class="btn btn-white btn-lg">Start Selling</a>
+        <a href="auth.html?mode=login" class="btn btn-outline-white btn-lg">Browse Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Built for Everyone in Agriculture</h2>
+        <p class="section-description">
+          Whether you're a farmer, buyer, or agricultural administrator, AgriAid has the tools you need.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Farmer Features -->
+        <div class="feature-card animate-slide-up">
+          <div class="feature-icon farmer"><i class="ri-seedling-line"></i></div>
+          <h3 class="feature-title">For Farmers</h3>
+          <p class="feature-description">
+            List your crops and livestock, manage inventory, process orders, and connect directly with buyers.
+            Track your sales and build your reputation through ratings and reviews.
+          </p>
+        </div>
+
+        <!-- Buyer Features -->
+        <div class="feature-card animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="feature-icon buyer"><i class="ri-shopping-cart-2-line"></i></div>
+          <h3 class="feature-title">For Buyers</h3>
+          <p class="feature-description">
+            Browse fresh agricultural products, communicate with farmers, place orders, and track deliveries.
+            Find quality produce directly from verified farmers.
+          </p>
+        </div>
+
+        <!-- Admin Features -->
+        <div class="feature-card animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="feature-icon admin"><i class="ri-government-line"></i></div>
+          <h3 class="feature-title">For MAO Office</h3>
+          <p class="feature-description">
+            Verify farmers and buyers, monitor transactions, generate reports, publish announcements,
+            and ensure fair agricultural trade in your area.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose AgriAid?</h2>
+        <p class="section-description">
+          A comprehensive platform designed to modernize agricultural trade
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card card-glass">
+          <div class="card-body">
+            <h3 class="card-title"><i class="ri-checkbox-circle-line text-success"></i> Verified Users</h3>
+            <p>All farmers and buyers are verified by the Municipal Agricultural Office, ensuring trust and authenticity
+              in every transaction.</p>
+          </div>
+        </div>
+
+        <div class="card card-glass">
+          <div class="card-body">
+            <h3 class="card-title"><i class="ri-smartphone-line text-info"></i> Easy to Use</h3>
+            <p>Simple, intuitive interface designed for users of all technical levels. Access from any device, anywhere.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-glass">
+          <div class="card-body">
+            <h3 class="card-title"><i class="ri-money-dollar-circle-line text-warning"></i> Fair Pricing</h3>
+            <p>Direct connection between farmers and buyers means better prices for everyone, with no middlemen taking
+              cuts.</p>
+          </div>
+        </div>
+
+        <div class="card card-glass">
+          <div class="card-body">
+            <h3 class="card-title"><i class="ri-bar-chart-line text-accent"></i> Growth Analytics</h3>
+            <p>Track sales, monitor trends, and make data-driven decisions to grow your agricultural business.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <div class="container">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-description">
+        Join thousands of farmers and buyers already using AgriAid
+      </p>
+      <a href="auth.html?mode=register" class="btn btn-white btn-lg">Create Your Account</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-logo"><img src="logo.png" alt="AgriAid Logo" style="height:44px;object-fit:contain;filter:brightness(0) invert(1);"></div>
+      <p class="footer-text">
+        Empowering agricultural communities through technology
+      </p>
+      <div class="footer-links">
+        <a href="#" class="footer-link"><i class="ri-facebook-circle-fill" style="font-size: 1.5rem;"></i></a>
+        <a href="#" class="footer-link"><i class="ri-twitter-x-fill" style="font-size: 1.5rem;"></i></a>
+        <a href="#" class="footer-link"><i class="ri-instagram-fill" style="font-size: 1.5rem;"></i></a>
+      </div>
+      <div class="footer-copyright">
+        © 2026 AgriAid. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Report Button -->
+  <button class="report-fab" onclick="openReportModal()">
+    <i class="ri-bug-line"></i> Report an Issue
+  </button>
+
+  <!-- Report Modal -->
+  <div class="report-modal-overlay" id="reportModal">
+    <div class="report-modal">
+      <div class="report-modal-header">
+        <div class="report-modal-title"><i class="ri-bug-line" style="color:#ef4444; margin-right:6px;"></i>Report an
+          Issue</div>
+        <button class="report-modal-close" onclick="closeReportModal()"><i class="ri-close-line"></i></button>
+      </div>
+
+      <div id="rmFormContainer">
+        <form id="rmForm">
+          <div class="rm-group">
+            <label class="rm-label">Issue Type *</label>
+            <div class="rm-type-grid">
+              <div class="rm-type-opt"><input type="radio" name="rmType" id="rmBug" value="Bug / Error" required><label
+                  for="rmBug" class="rm-type-label"><i class="ri-bug-line"></i><br>Bug / Error</label></div>
+              <div class="rm-type-opt"><input type="radio" name="rmType" id="rmAccess" value="Access Problem"><label
+                  for="rmAccess" class="rm-type-label"><i class="ri-lock-line"></i><br>Access Problem</label></div>
+              <div class="rm-type-opt"><input type="radio" name="rmType" id="rmSugg" value="Suggestion"><label
+                  for="rmSugg" class="rm-type-label"><i class="ri-lightbulb-line"></i><br>Suggestion</label></div>
+              <div class="rm-type-opt"><input type="radio" name="rmType" id="rmOther" value="Other"><label for="rmOther"
+                  class="rm-type-label"><i class="ri-question-line"></i><br>Other</label></div>
+            </div>
+          </div>
+          <div class="rm-group">
+            <label class="rm-label">Your Name <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+            <input type="text" class="rm-input" id="rmName" placeholder="e.g., Maria Santos">
+          </div>
+          <div class="rm-group">
+            <label class="rm-label">Describe the Issue *</label>
+            <textarea class="rm-input" id="rmMessage" rows="4" required placeholder="Please describe the issue..."
+              style="resize:vertical; min-height:90px;"></textarea>
+          </div>
+          <div class="rm-group">
+            <label class="rm-label">Page / Location <span
+                style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+            <input type="text" class="rm-input" id="rmPage" placeholder="e.g., Home Page, Login">
+          </div>
+          <button type="submit" class="rm-submit"><i class="ri-send-plane-line"></i> Send Report to Admin</button>
+        </form>
+      </div>
+
+      <div class="rm-success" id="rmSuccess">
+        <div class="rm-success-icon"><i class="ri-check-line"></i></div>
+        <h3 style="margin:0 0 8px; color:#111827;">Report Submitted!</h3>
+        <p style="color:#6b7280; font-size:0.875rem;">Thank you. Your report has been sent to the system administrator
+          for review.</p>
+        <button class="rm-submit" onclick="closeReportModal()" style="margin-top:16px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navbarMenu = document.getElementById('navbarMenu');
+    if (menuToggle && navbarMenu) {
+      menuToggle.addEventListener('click', () => {
+        navbarMenu.classList.toggle('active');
+        menuToggle.innerHTML = navbarMenu.classList.contains('active') ? '<i class="ri-close-line"></i>' : '<i class="ri-menu-line"></i>';
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (navbarMenu) navbarMenu.classList.remove('active');
+          if (menuToggle) menuToggle.innerHTML = '<i class="ri-menu-line"></i>';
+        }
+      });
+    });
+
+    // Add scroll animation to feature cards
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-slide-up').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease-out';
+      observer.observe(el);
+    });
+
+    // ── Report Modal ──
+    const REPORTS_KEY = 'agriaid_system_reports';
+    function openReportModal() {
+      document.getElementById('reportModal').classList.add('active');
+      document.getElementById('rmFormContainer').style.display = 'block';
+      document.getElementById('rmSuccess').style.display = 'none';
+    }
+    function closeReportModal() {
+      document.getElementById('reportModal').classList.remove('active');
+      document.getElementById('rmForm').reset();
+    }
+    document.getElementById('rmForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="rmType"]:checked')?.value;
+      const name = document.getElementById('rmName').value.trim();
+      const message = document.getElementById('rmMessage').value.trim();
+      const page = document.getElementById('rmPage').value.trim();
+      if (!type || !message) return;
+      const reports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+      reports.push({ id: 'rpt_' + Date.now(), type, reporterName: name || null, message, page: page || null, read: false, createdAt: new Date().toISOString() });
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+      document.getElementById('rmFormContainer').style.display = 'none';
+      document.getElementById('rmSuccess').style.display = 'block';
+    });
+  </script>
+</body>
+
+</html>

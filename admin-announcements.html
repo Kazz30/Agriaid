@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - Admin AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Profile Section Removed -->
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-nav-item">
+                        <a href="admin-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-verification.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-shield-user-line"></i></span>
+                            <span>Verification</span>
+                            <span class="sidebar-nav-badge" id="pendingVerifications">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-listings.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-transactions.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-reports.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-bar-chart-2-line"></i></span>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-announcements.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-megaphone-line"></i></span>
+                            <span>Announcements</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="admin-complaints.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-error-warning-line"></i></span>
+                            <span>Complaints</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header flex-between">
+                <div>
+                    <h1 class="page-title">Announcements</h1>
+                    <p class="page-subtitle">Manage advisories, programs, and alerts.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAnnouncementModal()">
+                    <span><i class="ri-add-line"></i></span> Create Announcement
+                </button>
+            </div>
+
+            <!-- Announcements List -->
+            <div class="grid gap-6" id="announcementsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Create/Edit Modal -->
+    <div class="modal-backdrop" id="announcementModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Create Announcement</h3>
+                <button class="btn-icon" onclick="closeAnnouncementModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <form id="announcementForm" class="w-full flex flex-col flex-1" style="overflow: hidden;">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label form-label-required">Title</label>
+                        <input type="text" class="form-input" id="announceTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label form-label-required">Type</label>
+                        <select class="form-select" id="announceType" required>
+                            <option value="advisory">General Advisory</option>
+                            <option value="program">Government Program</option>
+                            <option value="weather">Weather Alert</option>
+                            <option value="prices">Price Update</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label form-label-required">Audience</label>
+                        <select class="form-select" id="announceAudience" required>
+                            <option value="all">All Users</option>
+                            <option value="farmers">Farmers Only</option>
+                            <option value="buyers">Buyers Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label form-label-required">Content</label>
+                        <textarea class="form-textarea" id="announceContent" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeAnnouncementModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = AgriAidAuth.requireAuth(['admin']);
+            if (currentUser) {
+                window.loadAnnouncementsPage();
+            }
+        });
+
+        function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                AgriAidAuth.logout();
+            }
+        }
+    </script>
+</body>
+
+</html>

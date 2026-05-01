@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Reports - AgriAid Super Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .sa-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sa-sidebar {
+            width: 260px;
+            background: #12151c;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sa-logo {
+            padding: 28px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-logo-inner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sa-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .sa-logo-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .sa-logo-sub {
+            font-size: 0.65rem;
+            color: #22c55e;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .sa-nav {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .sa-nav-section {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .sa-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s;
+            margin-bottom: 2px;
+            border: 1px solid transparent;
+        }
+
+        .sa-nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        .sa-nav-link.active {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .sa-nav-link .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .sa-sidebar-footer {
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sa-user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sa-user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+        }
+
+        .sa-user-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .sa-user-role {
+            font-size: 0.7rem;
+            color: #22c55e;
+        }
+
+        .sa-logout-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+
+        .sa-logout-btn:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .sa-main {
+            flex: 1;
+            margin-left: 260px;
+        }
+
+        .sa-topbar {
+            background: rgba(15, 17, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sa-topbar-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .sa-topbar-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .sa-content {
+            padding: 32px;
+        }
+
+        /* Mini stats */
+        .sa-mini-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .sa-mini-card {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sa-mini-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .sa-mini-icon.red {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+
+        .sa-mini-icon.amber {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .sa-mini-icon.blue {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+
+        .sa-mini-icon.green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .sa-mini-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .sa-mini-label {
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .sa-card {
+            background: #12151c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .sa-card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sa-card-title {
+            font-weight: 700;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        /* Report cards */
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .report-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: border-color 0.15s;
+        }
+
+        .report-item:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .report-item.unread {
+            border-left: 3px solid #ef4444;
+        }
+
+        .report-type-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .report-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .report-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .report-type-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .report-sender {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .report-message {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0 0 8px;
+        }
+
+        .report-meta {
+            font-size: 0.72rem;
+            color: #475569;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Buttons */
+        .sa-btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.15s;
+        }
+
+        .sa-btn-icon.del {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .sa-btn-icon.del:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .sa-btn-icon.mark-read {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .sa-btn-icon.mark-read:hover {
+            background: rgba(34, 197, 94, 0.2);
+        }
+
+        /* Filter pills */
+        .sa-filter-pills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sa-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .sa-pill.active {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .sa-pill:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #475569;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body class="app-bg">
+    <div class="sa-layout">
+        <aside class="sa-sidebar">
+            <div class="sa-logo">
+                <div class="sa-logo-inner">
+                    <div class="sa-logo-icon"><i class="ri-shield-flash-fill"></i></div>
+                    <div>
+                        <div class="sa-logo-title">AgriAid</div>
+                        <div class="sa-logo-sub">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="sa-nav">
+                <ul style="padding:0;margin:0;list-style:none;">
+                    <li class="sa-nav-section">Overview</li>
+                    <li><a href="super-admin-dashboard.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-dashboard-3-line"></i></span> Platform Overview</a></li>
+                    <li class="sa-nav-section">Management</li>
+                    <li><a href="super-admin-admins.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-shield-user-line"></i></span> MAO Admins</a></li>
+                    <li><a href="super-admin-users.html" class="sa-nav-link"><span class="icon"><i
+                                    class="ri-group-line"></i></span> Global Users</a></li>
+                    <li class="sa-nav-section">System</li>
+                    <li><a href="super-admin-reports.html" class="sa-nav-link active"><span class="icon"><i
+                                    class="ri-bug-line"></i></span> System Reports <span id="unreadBadge"
+                                style="display:none; background:#ef4444; color:white; font-size:0.65rem; padding:1px 6px; border-radius:999px; margin-left:auto;"></span></a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sa-sidebar-footer">
+                <div class="sa-user-card">
+                    <div class="sa-user-avatar">M</div>
+                    <div>
+                        <div class="sa-user-name">Main Admin</div>
+                        <div class="sa-user-role">Super Administrator</div>
+                    </div>
+                    <button class="sa-logout-btn" onclick="handleLogout()"><i class="ri-logout-box-r-line"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sa-main">
+            <div class="sa-topbar">
+                <div>
+                    <div class="sa-topbar-title">System Reports</div>
+                    <div class="sa-topbar-sub">Feedback and issue reports submitted by users from the login page</div>
+                </div>
+                <button class="sa-btn-icon del"
+                    style="width:auto; padding:8px 16px; border-radius:10px; font-size:0.8rem; gap:6px; display:flex; align-items:center;"
+                    onclick="clearAllReports()">
+                    <i class="ri-delete-bin-line"></i> Clear All
+                </button>
+            </div>
+
+            <div class="sa-content">
+                <!-- Mini stats -->
+                <div class="sa-mini-stats">
+                    <div class="sa-mini-card">
+                        <div class="sa-mini-icon red"><i class="ri-bug-line"></i></div>
+                        <div>
+                            <div class="sa-mini-value" id="statTotal">0</div>
+                            <div class="sa-mini-label">Total Reports</div>
+                        </div>
+                    </div>
+                    <div class="sa-mini-card">
+                        <div class="sa-mini-icon amber"><i class="ri-mail-unread-line"></i></div>
+                        <div>
+                            <div class="sa-mini-value" id="statUnread">0</div>
+                            <div class="sa-mini-label">Unread</div>
+                        </div>
+                    </div>
+                    <div class="sa-mini-card">
+                        <div class="sa-mini-icon blue"><i class="ri-lightbulb-line"></i></div>
+                        <div>
+                            <div class="sa-mini-value" id="statSuggestions">0</div>
+                            <div class="sa-mini-label">Suggestions</div>
+                        </div>
+                    </div>
+                    <div class="sa-mini-card">
+                        <div class="sa-mini-icon green"><i class="ri-check-double-line"></i></div>
+                        <div>
+                            <div class="sa-mini-value" id="statRead">0</div>
+                            <div class="sa-mini-label">Reviewed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & List -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <span class="sa-card-title"><i class="ri-inbox-line"
+                                style="color:#ef4444; margin-right:8px;"></i>Inbox</span>
+                        <div class="sa-filter-pills">
+                            <button class="sa-pill active" onclick="filterReports('all', this)">All</button>
+                            <button class="sa-pill" onclick="filterReports('Bug / Error', this)">Bugs</button>
+                            <button class="sa-pill" onclick="filterReports('Suggestion', this)">Suggestions</button>
+                            <button class="sa-pill" onclick="filterReports('Access Problem', this)">Access</button>
+                        </div>
+                    </div>
+                    <div class="report-grid" id="reportsList">
+                        <div class="empty-state"><i class="ri-inbox-line"></i>
+                            <p>No reports yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js?v=2"></script>
+    <script src="api-client.js?v=2"></script>
+    <script src="auth.js?v=2"></script>
+    <script src="data.js?v=2"></script>
+    <script>
+        const REPORTS_KEY = 'agriaid_system_reports';
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['superadmin']);
+            renderReports();
+        });
+
+        function getReports() {
+            return JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+        }
+        function saveReports(reports) {
+            localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+        }
+
+        function renderReports(filter = currentFilter) {
+            const allReports = getReports().reverse(); // newest first
+            const filtered = filter === 'all' ? allReports : allReports.filter(r => r.type === filter);
+
+            const bugs = allReports.filter(r => r.type === 'Bug / Error').length;
+            const unread = allReports.filter(r => !r.read).length;
+            const suggestions = allReports.filter(r => r.type === 'Suggestion').length;
+            const read = allReports.filter(r => r.read).length;
+
+            document.getElementById('statTotal').textContent = allReports.length;
+            document.getElementById('statUnread').textContent = unread;
+            document.getElementById('statSuggestions').textContent = suggestions;
+            document.getElementById('statRead').textContent = read;
+
+            const badge = document.getElementById('unreadBadge');
+            if (unread > 0) { badge.textContent = unread; badge.style.display = 'inline'; }
+            else { badge.style.display = 'none'; }
+
+            const container = document.getElementById('reportsList');
+            if (!filtered.length) {
+                container.innerHTML = '<div class="empty-state"><i class="ri-inbox-line"></i><p>No reports in this category</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => {
+                const typeConfig = {
+                    'Bug / Error': { icon: 'ri-bug-line', color: '#ef4444', bg: 'rgba(239,68,68,0.1)', badge: 'rgba(239,68,68,0.15)', textColor: '#ef4444' },
+                    'Access Problem': { icon: 'ri-lock-line', color: '#f59e0b', bg: 'rgba(245,158,11,0.1)', badge: 'rgba(245,158,11,0.15)', textColor: '#f59e0b' },
+                    'Suggestion': { icon: 'ri-lightbulb-line', color: '#3b82f6', bg: 'rgba(59,130,246,0.1)', badge: 'rgba(59,130,246,0.15)', textColor: '#3b82f6' },
+                    'Other': { icon: 'ri-question-line', color: '#94a3b8', bg: 'rgba(148,163,184,0.1)', badge: 'rgba(148,163,184,0.15)', textColor: '#94a3b8' },
+                };
+                const cfg = typeConfig[r.type] || typeConfig['Other'];
+                const date = new Date(r.createdAt).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                return `
+                <div class="report-item ${!r.read ? 'unread' : ''}" id="report-${r.id}">
+                    <div class="report-type-icon" style="background: ${cfg.bg}; color: ${cfg.color};">
+                        <i class="${cfg.icon}"></i>
+                    </div>
+                    <div class="report-body">
+                        <div class="report-title-row">
+                            <span class="report-type-badge" style="background:${cfg.badge}; color:${cfg.textColor};">${r.type}</span>
+                            ${!r.read ? '<span class="report-type-badge" style="background:rgba(239,68,68,0.12);color:#ef4444;">NEW</span>' : ''}
+                            <span class="report-sender">${r.reporterName ? 'from ' + r.reporterName : 'Anonymous'}</span>
+                        </div>
+                        <p class="report-message">${escHTML(r.message)}</p>
+                        <div class="report-meta">
+                            <span><i class="ri-time-line"></i> ${date}</span>
+                            ${r.page ? `<span><i class="ri-map-pin-line"></i> ${escHTML(r.page)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        ${!r.read ? `<button class="sa-btn-icon mark-read" title="Mark as Reviewed" onclick="markRead('${r.id}')"><i class="ri-eye-line"></i></button>` : ''}
+                        <button class="sa-btn-icon del" title="Delete Report" onclick="deleteReport('${r.id}')"><i class="ri-delete-bin-line"></i></button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        window.markRead = function (id) {
+            const reports = getReports();
+            const r = reports.find(x => x.id === id);
+            if (r) r.read = true;
+            saveReports(reports);
+            renderReports();
+        };
+
+        window.deleteReport = function (id) {
+            if (!confirm('Delete this report?')) return;
+            const reports = getReports().filter(x => x.id !== id);
+            saveReports(reports);
+            renderReports();
+        };
+
+        window.clearAllReports = function () {
+            if (!confirm('Clear ALL reports? This cannot be undone.')) return;
+            localStorage.removeItem(REPORTS_KEY);
+            renderReports();
+        };
+
+        window.filterReports = function (type, btn) {
+            currentFilter = type;
+            document.querySelectorAll('.sa-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            renderReports(type);
+        };
+
+        function escHTML(str) {
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        window.handleLogout = function () { AgriAidAuth.logout(); };
+    </script>
+</body>
+
+</html>

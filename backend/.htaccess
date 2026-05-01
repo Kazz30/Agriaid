@@ -1,0 +1,38 @@
+RewriteEngine On
+
+# Handle API routes
+RewriteRule ^api/(.*)$ api.php/$1 [QSA,L]
+
+# Handle file uploads
+RewriteRule ^uploads/(.*)$ uploads/$1 [L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent access to sensitive files
+<Files "composer.json">
+    Order deny,allow
+    Deny from all
+</Files>
+
+<Files "composer.lock">
+    Order deny,allow
+    Deny from all
+</Files>
+
+<Files "*.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+# Directory index
+DirectoryIndex index.php
+
+# Error documents
+ErrorDocument 404 /backend/404.html
+ErrorDocument 500 /backend/500.html

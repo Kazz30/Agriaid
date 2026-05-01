@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Listing - Farmer AgriAid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="app-bg">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="AgriAid Logo" style="width:48px;height:48px;object-fit:contain;">
+                    <span>AgriAid</span>
+                </div>
+                <!-- Premium User Profile Section Removed -->
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul style="list-style: none;">
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-dashboard.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-dashboard-line"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-profile.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-user-line"></i></span>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-listings.html" class="sidebar-nav-link active">
+                            <span class="sidebar-nav-icon"><i class="ri-archive-line"></i></span>
+                            <span>My Listings</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-orders.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-file-list-3-line"></i></span>
+                            <span>Orders</span>
+                            <span class="sidebar-nav-badge" id="pendingOrders">0</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-messages.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-message-3-line"></i></span>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-sales.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            <span>Sales & Reports</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item">
+                        <a href="farmer-reviews.html" class="sidebar-nav-link">
+                            <span class="sidebar-nav-icon"><i class="ri-star-line"></i></span>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-nav-item"
+                        style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border-color);">
+                        <a href="#" class="sidebar-nav-link" onclick="handleLogout(event)">
+                            <span class="sidebar-nav-icon"><i class="ri-logout-box-r-line"></i></span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Edit Listing</h1>
+                <p class="page-subtitle">Update your product details and inventory.</p>
+            </div>
+
+            <div class="card overflow-hidden"
+                style="max-width: 800px; margin: 0 auto; border: 1px solid var(--divider-color);">
+                <div class="p-8">
+                    <form id="editListingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Product
+                                    Name</label>
+                                <input type="text" class="form-input" id="prodName" required>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Category</label>
+                                <select class="form-select" id="prodCategory" required>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="grains">Grains/Crops</option>
+                                    <option value="livestock">Livestock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label
+                                class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Detailed
+                                Description</label>
+                            <textarea class="form-textarea" id="prodDesc" required rows="4"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Price
+                                    (₱)</label>
+                                <input type="number" class="form-input" id="prodPrice" required step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Unit</label>
+                                <input type="text" class="form-input" id="prodUnit" placeholder="e.g. kg, sack"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Active
+                                    Inventory</label>
+                                <input type="number" class="form-input" id="prodQty" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                            <div class="form-group">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Product
+                                    Media</label>
+                                <div id="currentImageContainer"
+                                    class="bg-surface-hover rounded-xl overflow-hidden border border-divider-color relative group"
+                                    style="height: 160px; display: flex; align-items: center; justify-content: center;">
+                                    <!-- Preview here -->
+                                </div>
+                            </div>
+                            <div class="form-group flex flex-col justify-end h-full py-2">
+                                <label
+                                    class="text-[10px] font-bold text-tertiary uppercase tracking-widest mb-1 block">Update
+                                    Image</label>
+                                <div class="p-4 border border-divider-color rounded-xl bg-white">
+                                    <input type="file" id="prodImage" accept="image/*" class="w-full text-[10px]">
+                                    <p class="text-[10px] text-tertiary mt-2">Uploading a new image will replace the
+                                        current one.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-end gap-3 pt-6 border-t border-divider-color">
+                            <a href="farmer-listings.html" class="btn btn-ghost px-6">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-10 shadow-lg font-bold">Save
+                                Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="api-client.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="farmer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AgriAidAuth.requireAuth(['farmer']);
+            if (window.initEditListingPage) window.initEditListingPage();
+        });
+        function handleLogout(e) { e.preventDefault(); AgriAidAuth.logout(); }
+    </script>
+</body>
+
+</html>
